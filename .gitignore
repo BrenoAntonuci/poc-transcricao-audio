@@ -1,0 +1,26 @@
+# Segredos: nunca versionar chaves
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Dependências e logs
+node_modules/
+*.log
+
+# Áudios de teste (podem conter voz e dados pessoais)
+audios/
+*.ogg
+*.opus
+*.mp3
+*.m4a
+*.wav
+*.webm
+*.flac
+
+# Sistema operacional e editores
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

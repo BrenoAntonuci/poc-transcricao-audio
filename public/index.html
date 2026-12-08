@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>POC · Transcrição de áudio</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="page">
+      <header class="page-header">
+        <h1>Transcrição de áudio em português</h1>
+        <p>Envie ou grave um áudio e compare a transcrição de cada serviço.</p>
+      </header>
+
+      <section class="panel">
+        <h2><span class="step">1</span> Áudio</h2>
+        <div class="audio-input">
+          <label class="dropzone" id="dropzone">
+            <input type="file" id="file-input" accept="audio/*,.opus,.ogg" />
+            <strong>Escolher arquivo</strong>
+            <span>ou arraste aqui (ogg, opus, mp3, m4a, wav, webm · até 25 MB)</span>
+          </label>
+          <button type="button" class="record-button" id="record-button">
+            <span class="record-dot" aria-hidden="true"></span>
+            <span id="record-label">Gravar pelo microfone</span>
+          </button>
+        </div>
+        <div class="audio-preview" id="audio-preview" hidden>
+          <audio id="audio-player" controls></audio>
+          <p class="audio-meta" id="audio-meta"></p>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2><span class="step">2</span> Texto de referência <span class="optional">opcional</span></h2>
+        <p class="hint">
+          Escreva exatamente o que foi falado. Com ele, a tela calcula a taxa de erro de cada serviço
+          (palavras trocadas, faltando ou sobrando).
+        </p>
+        <textarea id="reference" rows="3" placeholder="Ex.: Oi, tudo bem? Consigo fazer por mil e duzentos reais à vista."></textarea>
+      </section>
+
+      <section class="panel">
+        <h2><span class="step">3</span> Transcrever</h2>
+        <div class="providers" id="providers"></div>
+      </section>
+    </main>
+
+    <template id="provider-template">
+      <article class="provider">
+        <header class="provider-header">
+          <div>
+            <h3 class="provider-name"></h3>
+            <p class="provider-model"></p>
+          </div>
+          <span class="badge"></span>
+        </header>
+        <button type="button" class="transcribe-button" disabled></button>
+        <div class="result" hidden>
+          <p class="result-text"></p>
+          <dl class="metrics">
+            <div><dt>Tempo</dt><dd class="metric-time">—</dd></div>
+            <div><dt>Custo estimado</dt><dd class="metric-cost">—</dd></div>
+            <div><dt>Taxa de erro</dt><dd class="metric-wer">—</dd></div>
+          </dl>
+        </div>
+        <p class="error" hidden></p>
+      </article>
+    </template>
+
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

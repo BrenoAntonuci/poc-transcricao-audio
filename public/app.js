@@ -16,6 +16,9 @@ const PROVIDERS = [
   },
 ]
 
+// ponytail: cotação fixa (04/12/2026); atualize aqui quando o dólar mudar bastante.
+const USD_TO_BRL = 5.7
+
 const MIME_BY_EXTENSION = {
   ogg: 'audio/ogg',
   opus: 'audio/ogg',
@@ -50,6 +53,15 @@ function formatSeconds(seconds) {
 
 function formatUsd(value) {
   return `US$ ${value.toLocaleString('pt-BR', { minimumFractionDigits: 4, maximumFractionDigits: 4 })}`
+}
+
+function formatBrl(usd) {
+  return (usd * USD_TO_BRL).toLocaleString('pt-BR', {
+    style: 'currency',
+    currency: 'BRL',
+    minimumFractionDigits: 4,
+    maximumFractionDigits: 4,
+  })
 }
 
 function mimeFor(blob, name) {
@@ -157,7 +169,9 @@ async function transcribe(provider) {
     card.lastText = data.text
     card.text.textContent = data.text || '(nenhuma fala reconhecida)'
     card.time.textContent = `${(data.ms / 1000).toFixed(1).replace('.', ',')} s`
-    card.cost.textContent = state.duration ? formatUsd(provider.cost(state.duration)) : '—'
+    const usd = state.duration ? provider.cost(state.duration) : null
+    card.cost.textContent = usd === null ? '—' : formatUsd(usd)
+    card.costBrl.textContent = usd === null ? '' : `≈ ${formatBrl(usd)}`
     card.model.textContent = data.model
     renderWer(card)
     card.result.hidden = false
@@ -219,6 +233,7 @@ async function init() {
       text: root.querySelector('.result-text'),
       time: root.querySelector('.metric-time'),
       cost: root.querySelector('.metric-cost'),
+      costBrl: root.querySelector('.metric-cost-brl'),
       wer: root.querySelector('.metric-wer'),
       error: root.querySelector('.error'),
     }

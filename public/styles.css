@@ -280,6 +280,12 @@ textarea:focus {
   font-size: 0.9rem;
 }
 
+.metrics .metric-cost-brl {
+  font-weight: 400;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
 .error {
   margin: 0;
   color: var(--danger);

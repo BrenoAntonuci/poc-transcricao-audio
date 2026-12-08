@@ -71,7 +71,7 @@ Cada serviço cobra pela **duração do áudio**, não pelo tamanho do arquivo. 
 
 Ou seja: **testar a POC inteira, com os três serviços, custa alguns centavos de dólar**, e com Groq e Gemini dá para testar sem gastar nada dentro do plano grátis.
 
-O custo que aparece na tela é uma estimativa calculada pela duração do áudio. O valor real vem no painel de cobrança de cada serviço.
+O custo que aparece na tela é uma estimativa calculada pela duração do áudio, em dólar e convertido para real. A conversão usa uma cotação fixa (R$ 5,70, de dezembro de 2026), na constante `USD_TO_BRL` do [public/app.js](public/app.js); ajuste-a se o dólar mudar. O valor real vem no painel de cobrança de cada serviço, e o cartão ainda pode cobrar IOF e a cotação do dia.
 
 ### Como evitar surpresas na conta
 
